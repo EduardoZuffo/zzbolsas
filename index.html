@@ -16,38 +16,34 @@
 <body>
 
 <header class="topo">
-  <div class="marca">
+  <a class="marca" href="index.html">
     <svg class="mono" viewBox="31.576 0 93.567 62.151" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g transform="translate(-29.3112895,-141.792131)" fill="currentColor"><path d="m 71.852563,141.79213 -3.839042,11.64942 0.629935,0.0827 c 6.644059,-13.52967 18.126852,-10.47817 30.576946,-10.60659 1.955588,-0.0829 0.298173,1.57458 0.298173,1.57458 l -16.083257,20.40132 c 2.514527,-0.12863 4.936169,0.0307 7.277077,0.41858 l 18.103285,-23.1898 z m 11.565185,25.57725 c -0.67101,-0.002 -1.336777,0.0301 -1.999361,0.0822 l -20.531046,26.04337 h 44.902679 l 5.26325,-13.38782 -0.57568,-0.0651 c -5.4375,11.57809 -16.500278,12.08295 -16.500278,12.08295 l -22.748484,0.047 c -1.458407,0.10772 -0.397908,-1.39216 -0.397908,-1.39216 l 17.876945,-22.90041 c -1.78277,-0.32296 -3.549832,-0.50561 -5.290117,-0.51005 z"/><path d="m 109.44406,152.24007 -3.83904,11.64942 0.62994,0.0827 c 6.64406,-13.52969 18.12634,-10.47819 30.57643,-10.60661 1.95559,-0.0829 0.29869,1.57458 0.29869,1.57458 l -18.30328,23.21771 c 0.78082,0.43378 1.55905,0.8552 2.33526,1.25884 1.04184,0.54176 2.08244,1.043 3.12436,1.51515 l 22.14076,-28.36158 z m 7.52771,28.24531 -18.492924,23.45748 h 44.902684 l 5.26324,-13.38781 -0.57567,-0.0651 c -5.4375,11.57813 -16.50029,12.0835 -16.50029,12.0835 l -22.74848,0.0465 c -1.45841,0.10772 -0.39791,-1.39216 -0.39791,-1.39216 l 13.92267,-17.83406 c -1.10947,-0.52535 -2.21448,-1.08796 -3.30833,-1.7167 -0.67271,-0.38666 -1.37849,-0.79479 -2.06499,-1.19165 z"/><path d="m 64.586831,176.667 c 4.100248,-5.83896 8.797257,-8.22632 13.817691,-9.30581 12.931008,-2.78041 28.007638,6.59202 40.559298,13.80659 11.31505,6.50378 23.63933,7.7458 33.38705,-1.85562 0,0 1.48544,-1.50847 2.10352,-2.69009 -12.75389,11.10607 -23.00551,8.62828 -33.38509,3.23083 -12.57628,-6.53975 -25.631243,-17.63842 -43.261722,-13.78157 -9.785248,2.14062 -13.434336,9.18844 -13.220747,10.59567 z"/></g></svg>
-    <p class="assinatura">BOLSAS FEITO A MÃO</p>
-  </div>
+    <p class="assinatura" id="assinatura">BOLSAS FEITO A MÃO</p>
+  </a>
 </header>
 <div class="regua"></div>
 
 <main>
-  <div class="hero">
-    <h1 id="heroTitulo">Cada bolsa, uma peça única</h1>
-    <p id="heroFrase">Feitas à mão, uma de cada vez, com fio de qualidade e acabamento cuidadoso.</p>
+  <div class="abertura">
+    <h1 id="tituloHero">Cada bolsa, uma peça única</h1>
+    <p id="fraseHero">Feitas à mão, uma de cada vez, com fio de qualidade e acabamento cuidadoso.</p>
   </div>
 
-  <div class="carregando" id="carregando">Carregando as peças…</div>
-  <div class="grade" id="grade"></div>
-  <div class="vazio oculto" id="vazio">
-    <h2>As peças chegam em breve</h2>
-    <p>Ainda não há bolsas publicadas aqui.</p>
-  </div>
+  <div class="recado" id="estado">Carregando as peças…</div>
+  <div class="grade escondido" id="grade"></div>
 </main>
 
 <footer>
-  <div class="contatos" id="contatos"></div>
-  <small id="rodapeCidade">Feito à mão em Coronel Vivida, PR</small>
-  <p class="rodape-legal" id="rodapeLegal"></p>
+  <div class="canais" id="canais"></div>
+  <small id="cidade">Feito à mão em Coronel Vivida, PR</small>
+  <p class="legal" id="legal"></p>
 </footer>
 
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Detalhes da bolsa">
-  <div class="fundo" data-fechar></div>
-  <div class="caixa">
-    <button class="fechar" data-fechar aria-label="Fechar">×</button>
-    <div class="detalhe" id="detalhe"></div>
+<div class="janela" id="janela" role="dialog" aria-modal="true" aria-label="Detalhes da peça">
+  <div class="veu" data-fecha></div>
+  <div class="folha">
+    <button class="sair-janela" data-fecha aria-label="Fechar">×</button>
+    <div class="dupla" id="conteudoPeca"></div>
   </div>
 </div>
 
@@ -57,18 +53,46 @@
 (function(){
 "use strict";
 
-var SEM_FOTO = '<div class="sem-foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="M21 15l-5-5L5 21"/></svg></div>';
+var SEM_FOTO = '<div class="semfoto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></div>';
 
 var $ = function(id){ return document.getElementById(id); };
-var produtos = [], config = {};
-var sb = null;
+var sb = null, pecas = [], config = {};
 
 try{
-  if(window.ZZ && window.ZZ.SUPABASE_URL.indexOf("http") === 0){
+  if(window.ZZ && String(window.ZZ.SUPABASE_URL).indexOf("http") === 0){
     sb = window.supabase.createClient(window.ZZ.SUPABASE_URL, window.ZZ.SUPABASE_ANON_KEY);
   }
 }catch(e){ sb = null; }
 
+/* ---------- cores ---------- */
+function hex2rgb(h){
+  h = String(h||"").trim().replace("#","");
+  if(h.length === 3) h = h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+  if(!/^[0-9a-fA-F]{6}$/.test(h)) return null;
+  return [parseInt(h.slice(0,2),16), parseInt(h.slice(2,4),16), parseInt(h.slice(4,6),16)];
+}
+function mistura(a, b, parte){
+  var x = hex2rgb(a), y = hex2rgb(b);
+  if(!x || !y) return a;
+  var r = x.map(function(v,i){ return Math.round(v + (y[i]-v)*parte); });
+  return "#" + r.map(function(v){ return ("0"+v.toString(16)).slice(-2); }).join("");
+}
+function aplicarCores(c){
+  var raiz = document.documentElement.style;
+  var marca = c.cor_marca || "#6B4428";
+  var fundo = c.cor_fundo || "#FBF8F4";
+  var fundo2 = c.cor_fundo2 || "#F0E7DB";
+  var tinta = c.cor_tinta || "#2E211A";
+  raiz.setProperty("--marca", marca);
+  raiz.setProperty("--fundo", fundo);
+  raiz.setProperty("--fundo-2", fundo2);
+  raiz.setProperty("--tinta", tinta);
+  // derivadas: texto secundário e linhas nascem da própria paleta
+  raiz.setProperty("--suave", mistura(tinta, fundo, 0.46));
+  raiz.setProperty("--borda", mistura(tinta, fundo, 0.86));
+}
+
+/* ---------- utilidades ---------- */
 function moeda(v){
   var n = Number(v);
   if(!isFinite(n) || n <= 0) return "Sob consulta";
@@ -76,148 +100,218 @@ function moeda(v){
   catch(e){ return "R$ " + n.toFixed(2).replace(".",","); }
 }
 function soDigitos(s){ return String(s||"").replace(/\D/g,""); }
+function fotosDe(p){
+  var f = p.fotos;
+  if(Array.isArray(f) && f.length) return f.filter(Boolean);
+  return p.foto_url ? [p.foto_url] : [];
+}
+function linhasDe(txt){
+  return String(txt||"").split("\n").map(function(s){ return s.replace(/^[-•*]\s*/,"").trim(); })
+         .filter(function(s){ return s.length; });
+}
 
+/* ---------- vitrine ---------- */
 function pintarVitrine(){
-  var grade = $("grade");
+  var grade = $("grade"), estado = $("estado");
   grade.innerHTML = "";
-  if(!produtos.length){ $("vazio").classList.remove("oculto"); return; }
-  $("vazio").classList.add("oculto");
+  if(!pecas.length){
+    estado.innerHTML = "";
+    var b = document.createElement("b"); b.textContent = "As peças chegam em breve";
+    var p = document.createElement("span"); p.textContent = "Ainda não há bolsas publicadas aqui.";
+    estado.appendChild(b); estado.appendChild(p);
+    estado.classList.remove("escondido");
+    grade.classList.add("escondido");
+    return;
+  }
+  estado.classList.add("escondido");
+  grade.classList.remove("escondido");
 
-  produtos.forEach(function(p){
+  pecas.forEach(function(p, i){
+    var fs = fotosDe(p);
     var card = document.createElement("button");
-    card.className = "card" + (p.status === "vendida" ? " vendida" : "");
+    card.className = "peca" + (i === 0 ? " destaque" : "") + (p.status === "vendida" ? " esgotada" : "");
     card.type = "button";
 
-    var foto = document.createElement("div");
-    foto.className = "foto";
-    if(p.foto_url){
+    var mold = document.createElement("div"); mold.className = "moldura";
+    if(fs.length){
       var img = document.createElement("img");
-      img.src = p.foto_url;
-      img.alt = p.nome || "Bolsa";
-      img.loading = "lazy";
-      foto.appendChild(img);
-    } else {
-      foto.innerHTML = SEM_FOTO;
-    }
+      img.src = fs[0]; img.alt = p.nome || "Bolsa"; img.loading = i === 0 ? "eager" : "lazy";
+      mold.appendChild(img);
+    } else { mold.innerHTML = SEM_FOTO; }
+
     if(p.status === "vendida" || p.status === "encomenda"){
-      var selo = document.createElement("span");
-      selo.className = "selo";
-      selo.textContent = p.status === "vendida" ? "VENDIDA" : "SOB ENCOMENDA";
-      foto.appendChild(selo);
+      var m = document.createElement("span"); m.className = "marcador";
+      m.textContent = p.status === "vendida" ? "vendida" : "sob encomenda";
+      mold.appendChild(m);
+    }
+    if(fs.length > 1){
+      var c = document.createElement("span"); c.className = "contagem";
+      c.textContent = fs.length + " fotos";
+      mold.appendChild(c);
     }
 
-    var h3 = document.createElement("h3");
-    h3.textContent = p.nome || "Sem nome";
-    var pr = document.createElement("div");
-    pr.className = "preco";
-    pr.textContent = moeda(p.preco);
+    var h2 = document.createElement("h2"); h2.textContent = p.nome || "Sem nome";
+    var v = document.createElement("div"); v.className = "valor"; v.textContent = moeda(p.preco);
 
-    card.appendChild(foto); card.appendChild(h3); card.appendChild(pr);
-    card.addEventListener("click", function(){ abrirDetalhe(p); });
+    card.appendChild(mold); card.appendChild(h2); card.appendChild(v);
+    card.addEventListener("click", function(){ abrirPeca(p); });
     grade.appendChild(card);
   });
 }
 
-function abrirDetalhe(p){
-  var d = $("detalhe");
-  d.innerHTML = "";
+/* ---------- peça aberta ---------- */
+function abrirPeca(p){
+  var alvo = $("conteudoPeca");
+  alvo.innerHTML = "";
+  var fs = fotosDe(p);
 
-  var lf = document.createElement("div");
-  lf.className = "lado-foto";
-  if(p.foto_url){
-    var i = document.createElement("img");
-    i.src = p.foto_url; i.alt = p.nome || "Bolsa";
-    lf.appendChild(i);
-  } else { lf.innerHTML = SEM_FOTO; }
+  // galeria
+  var gal = document.createElement("div"); gal.className = "galeria";
+  var trilho = document.createElement("div"); trilho.className = "trilho";
+  if(fs.length){
+    fs.forEach(function(u, i){
+      var cai = document.createElement("div");
+      var im = document.createElement("img");
+      im.src = u; im.alt = (p.nome || "Bolsa") + " — foto " + (i+1);
+      cai.appendChild(im); trilho.appendChild(cai);
+    });
+  } else {
+    var vazio = document.createElement("div"); vazio.innerHTML = SEM_FOTO; trilho.appendChild(vazio);
+  }
+  gal.appendChild(trilho);
 
-  var lt = document.createElement("div");
-  lt.className = "lado-texto";
+  if(fs.length > 1){
+    var mini = document.createElement("div"); mini.className = "miniaturas";
+    fs.forEach(function(u, i){
+      var b = document.createElement("button"); b.type = "button";
+      b.setAttribute("aria-label", "Ver foto " + (i+1));
+      b.setAttribute("aria-current", i === 0 ? "true" : "false");
+      var im = document.createElement("img"); im.src = u; im.alt = "";
+      b.appendChild(im);
+      b.addEventListener("click", function(){
+        trilho.children[i].scrollIntoView({behavior:"smooth", block:"nearest", inline:"center"});
+      });
+      mini.appendChild(b);
+    });
+    gal.appendChild(mini);
+    // marca a miniatura da foto em que a galeria parou
+    var relogio = null;
+    trilho.addEventListener("scroll", function(){
+      clearTimeout(relogio);
+      relogio = setTimeout(function(){
+        var atual = Math.round(trilho.scrollLeft / trilho.clientWidth);
+        Array.prototype.forEach.call(mini.children, function(b, i){
+          b.setAttribute("aria-current", i === atual ? "true" : "false");
+        });
+      }, 90);
+    });
+  }
+
+  // texto
+  var lado = document.createElement("div"); lado.className = "descricao-peca";
   var h = document.createElement("h2"); h.textContent = p.nome || "Sem nome";
-  var pr = document.createElement("div"); pr.className = "preco-g"; pr.textContent = moeda(p.preco);
-  lt.appendChild(h); lt.appendChild(pr);
+  var val = document.createElement("div"); val.className = "valor-g"; val.textContent = moeda(p.preco);
+  lado.appendChild(h); lado.appendChild(val);
+
   if(p.descricao){
-    var de = document.createElement("p"); de.className = "desc"; de.textContent = p.descricao;
-    lt.appendChild(de);
+    var d = document.createElement("p"); d.className = "texto"; d.textContent = p.descricao;
+    lado.appendChild(d);
+  }
+
+  // ficha técnica: só o que estiver preenchido
+  var itens = [["Cor", p.cor], ["Tamanho", p.tamanho], ["Medidas", p.dimensoes]]
+              .filter(function(x){ return x[1]; });
+  if(itens.length){
+    var dl = document.createElement("dl"); dl.className = "ficha";
+    itens.forEach(function(x){
+      var linha = document.createElement("div");
+      var dt = document.createElement("dt"); dt.textContent = x[0];
+      var dd = document.createElement("dd"); dd.textContent = x[1];
+      linha.appendChild(dt); linha.appendChild(dd); dl.appendChild(linha);
+    });
+    lado.appendChild(dl);
+  }
+
+  var cars = linhasDe(p.caracteristicas);
+  if(cars.length){
+    var ul = document.createElement("ul"); ul.className = "detalhes";
+    cars.forEach(function(t){
+      var li = document.createElement("li"); li.textContent = t; ul.appendChild(li);
+    });
+    lado.appendChild(ul);
   }
 
   var zap = soDigitos(config.whatsapp);
   if(p.status === "vendida"){
-    var x = document.createElement("span"); x.className = "btn off";
-    x.textContent = "PEÇA JÁ VENDIDA"; lt.appendChild(x);
+    var x = document.createElement("span"); x.className = "acao inativa";
+    x.textContent = "peça já vendida"; lado.appendChild(x);
   } else if(zap){
     var msg = "Olá! Vi a " + (p.nome || "bolsa") + " no site e gostaria de saber mais.";
-    var a = document.createElement("a");
-    a.className = "btn";
+    var a = document.createElement("a"); a.className = "acao";
     a.href = "https://wa.me/55" + zap + "?text=" + encodeURIComponent(msg);
     a.target = "_blank"; a.rel = "noopener";
-    a.textContent = "FALAR NO WHATSAPP";
-    lt.appendChild(a);
-  } else {
-    var s = document.createElement("span"); s.className = "btn off";
-    s.textContent = "CONTATO EM BREVE"; lt.appendChild(s);
+    a.textContent = "falar no whatsapp";
+    lado.appendChild(a);
   }
 
-  d.appendChild(lf); d.appendChild(lt);
-  $("modal").setAttribute("open","");
+  alvo.appendChild(gal); alvo.appendChild(lado);
+  $("janela").setAttribute("open","");
+  document.body.style.overflow = "hidden";
 }
-function fecharModal(){ $("modal").removeAttribute("open"); }
+function fecharJanela(){
+  $("janela").removeAttribute("open");
+  document.body.style.overflow = "";
+}
 
-function pintarConfig(){
-  if(config.titulo) $("heroTitulo").textContent = config.titulo;
-  if(config.frase)  $("heroFrase").textContent  = config.frase;
-  if(config.cidade) $("rodapeCidade").textContent = "Feito à mão em " + config.cidade;
+/* ---------- textos da loja ---------- */
+function pintarLoja(){
+  aplicarCores(config);
+  if(config.titulo) $("tituloHero").textContent = config.titulo;
+  if(config.frase) $("fraseHero").textContent = config.frase;
+  if(config.cidade) $("cidade").textContent = "Feito à mão em " + config.cidade;
 
-  var c = $("contatos"); c.innerHTML = "";
+  var c = $("canais"); c.innerHTML = "";
   var zap = soDigitos(config.whatsapp);
   if(zap){
     var a = document.createElement("a");
-    a.href = "https://wa.me/55" + zap;
-    a.target = "_blank"; a.rel = "noopener";
-    a.textContent = "WhatsApp";
-    c.appendChild(a);
+    a.href = "https://wa.me/55" + zap; a.target = "_blank"; a.rel = "noopener";
+    a.textContent = "WhatsApp"; c.appendChild(a);
   }
   if(config.instagram){
     var ig = String(config.instagram).replace(/^@/,"").replace(/[^A-Za-z0-9._]/g,"");
     if(ig){
       var b = document.createElement("a");
-      b.href = "https://instagram.com/" + ig;
-      b.target = "_blank"; b.rel = "noopener";
-      b.textContent = "@" + ig;
-      c.appendChild(b);
+      b.href = "https://instagram.com/" + ig; b.target = "_blank"; b.rel = "noopener";
+      b.textContent = "@" + ig; c.appendChild(b);
     }
   }
-  // exigido pelo Decreto 7.962/2013 para venda ao consumidor
-  var legal = [];
-  if(config.responsavel) legal.push(config.responsavel);
-  if(config.documento)   legal.push(config.documento);
-  if(config.endereco)    legal.push(config.endereco);
-  $("rodapeLegal").textContent = legal.join(" · ");
+  var legal = [config.responsavel, config.documento, config.endereco].filter(Boolean);
+  $("legal").textContent = legal.join(" · ");
 }
 
-document.querySelectorAll("[data-fechar]").forEach(function(e){
-  e.addEventListener("click", fecharModal);
+/* ---------- ligações ---------- */
+document.querySelectorAll("[data-fecha]").forEach(function(e){
+  e.addEventListener("click", fecharJanela);
 });
-document.addEventListener("keydown", function(e){ if(e.key === "Escape") fecharModal(); });
+document.addEventListener("keydown", function(e){ if(e.key === "Escape") fecharJanela(); });
 
-(async function(){
+(function(){
   if(!sb){
-    $("carregando").textContent = "O site ainda não foi conectado ao banco de dados (veja o arquivo config.js).";
+    $("estado").textContent = "O site ainda não foi conectado ao banco de dados (veja o arquivo config.js).";
     return;
   }
-  try{
-    var r = await Promise.all([
-      sb.from("produtos").select("*").order("criado_em",{ascending:false}),
-      sb.from("config").select("*").eq("id",1).maybeSingle()
-    ]);
+  Promise.all([
+    sb.from("produtos").select("*").order("criado_em",{ascending:false}),
+    sb.from("config").select("*").eq("id",1).maybeSingle()
+  ]).then(function(r){
     if(r[0].error) throw r[0].error;
-    produtos = r[0].data || [];
-    config   = r[1].data || {};
-    $("carregando").classList.add("oculto");
-    pintarConfig();
+    pecas = r[0].data || [];
+    config = r[1].data || {};
+    pintarLoja();
     pintarVitrine();
-  }catch(err){
-    $("carregando").textContent = "Não consegui carregar as peças agora. Tente recarregar a página.";
-  }
+  }).catch(function(){
+    $("estado").textContent = "Não consegui carregar as peças agora. Tente recarregar a página.";
+  });
 })();
 })();
 </script>

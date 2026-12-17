@@ -20,11 +20,12 @@
 </header>
 <div class="regua"></div>
 
-<!-- ============ LOGIN ============ -->
-<section class="login" id="telaLogin">
-  <div class="bloco">
-    <h2>ENTRAR</h2>
-    <div id="avisoLogin"></div>
+<!-- ============ ENTRAR ============ -->
+<section class="entrada" id="telaEntrar">
+  <div class="caixa">
+    <h2>Entrar</h2>
+    <p class="sub">Use o e-mail e a senha cadastrados.</p>
+    <div id="avisoEntrar"></div>
     <div class="campo">
       <label for="email">E-mail</label>
       <input type="email" id="email" autocomplete="username" placeholder="seu@email.com">
@@ -33,40 +34,46 @@
       <label for="senha">Senha</label>
       <input type="password" id="senha" autocomplete="current-password" placeholder="••••••••">
     </div>
-    <div class="acoes">
-      <button class="btn-s" id="btnEntrar">Entrar</button>
+    <div class="botoes">
+      <button class="b-forte" id="btEntrar">Entrar</button>
     </div>
   </div>
 </section>
 
 <!-- ============ PAINEL ============ -->
-<section class="painel oculto" id="telaPainel">
-  <div class="barra-topo">
+<section class="painel escondido" id="telaPainel">
+  <div class="cabeca">
     <h1>Minha loja</h1>
-    <button class="sair" id="btnSair">Sair</button>
+    <button class="sair" id="btSair">Sair</button>
   </div>
-  <p class="dica">Tudo o que você publicar aqui aparece no site na hora.
-    <a href="index.html" target="_blank" rel="noopener" style="color:var(--marrom)">Ver o site</a>
+  <p class="nota">O que você publicar aqui aparece no site na hora.
+    <a href="index.html" target="_blank" rel="noopener" style="color:var(--marca)">Ver o site</a>
   </p>
   <div id="aviso"></div>
 
-  <div class="bloco">
-    <h2 id="tituloForm">ADICIONAR UMA BOLSA</h2>
+  <!-- peça -->
+  <div class="caixa">
+    <h2 id="tituloForm">Adicionar uma bolsa</h2>
+    <p class="sub">Quanto mais campos você preencher, melhor fica a página da peça — e o texto de divulgação.</p>
+
     <div class="campo">
-      <label>Foto da bolsa</label>
-      <div class="dropzona" id="zona">
-        <strong>Escolher foto</strong>
-        <small>toque aqui, ou arraste a imagem para cá</small>
+      <label>Fotos</label>
+      <div class="area-fotos" id="zona">
+        <b>Escolher fotos</b>
+        <span>pode selecionar várias de uma vez, ou arrastar para cá</span>
       </div>
-      <input type="file" id="arquivo" accept="image/*" class="oculto">
-      <div id="previaBox" class="oculto" style="margin-top:12px"></div>
-      <div id="barraUp" class="progresso oculto"><i></i></div>
+      <input type="file" id="arquivo" accept="image/*" multiple class="escondido">
+      <div class="tiras" id="tiras"></div>
+      <div id="barra" class="andamento escondido"><i></i></div>
+      <p class="ajuda">A primeira foto é a que aparece na vitrine. Use a seta para trocar a ordem.</p>
     </div>
+
     <div class="campo">
       <label for="fNome">Nome da bolsa</label>
       <input type="text" id="fNome" maxlength="80" placeholder="Bolsa Marrom Trançada">
     </div>
-    <div class="dupla">
+
+    <div class="linha">
       <div class="campo">
         <label for="fPreco">Preço</label>
         <input type="text" id="fPreco" inputmode="decimal" placeholder="R$ 250,00">
@@ -80,24 +87,79 @@
         </select>
       </div>
     </div>
+
+    <div class="linha-3">
+      <div class="campo">
+        <label for="fCor">Cor</label>
+        <input type="text" id="fCor" maxlength="40" placeholder="Marrom">
+      </div>
+      <div class="campo">
+        <label for="fTamanho">Tamanho</label>
+        <input type="text" id="fTamanho" maxlength="40" placeholder="Média">
+      </div>
+      <div class="campo">
+        <label for="fDim">Medidas</label>
+        <input type="text" id="fDim" maxlength="60" placeholder="30 × 20 × 10 cm">
+      </div>
+    </div>
+
     <div class="campo">
-      <label for="fDesc">Descrição <span style="opacity:.7">(opcional)</span></label>
-      <textarea id="fDesc" maxlength="600" placeholder="Tamanho, cor, tipo de fio, alça, forro…"></textarea>
+      <label for="fCarac">Características</label>
+      <textarea id="fCarac" placeholder="Forro interno&#10;Alça removível&#10;Fecho metálico dourado"></textarea>
+      <p class="ajuda">Uma por linha. Viram a lista de detalhes na página da peça.</p>
     </div>
-    <div class="acoes">
-      <button class="btn-s" id="btnSalvar">Publicar no site</button>
-      <button class="btn-v oculto" id="btnCancelar">Cancelar</button>
+
+    <div class="campo">
+      <label for="fDesc">Descrição</label>
+      <textarea id="fDesc" maxlength="700" placeholder="Como a peça é, para que serve, o que tem de especial…"></textarea>
+    </div>
+
+    <div class="botoes">
+      <button class="b-forte" id="btSalvar">Publicar no site</button>
+      <button class="b-leve escondido" id="btCancelar">Cancelar</button>
     </div>
   </div>
 
-  <div class="bloco">
-    <h2>MINHAS BOLSAS (<span id="contador">0</span>)</h2>
-    <div class="lista" id="lista"></div>
-    <p class="dica oculto" id="listaVazia" style="margin:0">Nenhuma bolsa cadastrada ainda.</p>
+  <!-- lista -->
+  <div class="caixa">
+    <h2>Minhas bolsas (<span id="contador">0</span>)</h2>
+    <p class="sub" id="listaVazia">Nenhuma bolsa cadastrada ainda.</p>
+    <div class="rol" id="rol"></div>
   </div>
 
-  <div class="bloco">
-    <h2>DADOS DA LOJA</h2>
+  <!-- aparência -->
+  <div class="caixa">
+    <h2>Cores do site</h2>
+    <p class="sub">Vale para o site todo, inclusive o monograma. A mudança aparece aqui na hora.</p>
+    <div class="paletas" id="paletas"></div>
+    <div class="cores-finas">
+      <div class="cor-fina">
+        <label for="corMarca">Marca e monograma</label>
+        <input type="color" id="corMarca">
+      </div>
+      <div class="cor-fina">
+        <label for="corFundo">Fundo</label>
+        <input type="color" id="corFundo">
+      </div>
+      <div class="cor-fina">
+        <label for="corFundo2">Fundo das fotos</label>
+        <input type="color" id="corFundo2">
+      </div>
+      <div class="cor-fina">
+        <label for="corTinta">Texto</label>
+        <input type="color" id="corTinta">
+      </div>
+    </div>
+    <div class="botoes">
+      <button class="b-forte" id="btCores">Salvar cores</button>
+      <button class="b-leve" id="btDesfazerCores">Desfazer</button>
+    </div>
+  </div>
+
+  <!-- dados -->
+  <div class="caixa">
+    <h2>Dados da loja</h2>
+    <p class="sub">Textos da abertura e formas de contato.</p>
     <div class="campo">
       <label for="cTitulo">Frase principal</label>
       <input type="text" id="cTitulo" maxlength="70">
@@ -106,7 +168,7 @@
       <label for="cFrase">Frase de apoio</label>
       <input type="text" id="cFrase" maxlength="160">
     </div>
-    <div class="dupla">
+    <div class="linha">
       <div class="campo">
         <label for="cZap">WhatsApp (com DDD)</label>
         <input type="text" id="cZap" inputmode="tel" placeholder="46 99999-9999">
@@ -117,14 +179,40 @@
       </div>
     </div>
     <div class="campo">
-      <label for="cCidade">Cidade (aparece no rodapé)</label>
+      <label for="cCidade">Cidade</label>
       <input type="text" id="cCidade" maxlength="60" placeholder="Coronel Vivida, PR">
     </div>
-    <div class="acoes">
-      <button class="btn-s" id="btnConfig">Salvar dados</button>
+    <div class="campo">
+      <label for="cModelo">Modelo do texto de divulgação</label>
+      <textarea id="cModelo" placeholder="Deixe em branco para usar o modelo pronto."></textarea>
+      <p class="ajuda">Se quiser um texto do seu jeito, escreva aqui usando os marcadores
+        {nome} {preco} {descricao} {cor} {tamanho} {medidas} {caracteristicas} {whatsapp} {instagram}.</p>
+    </div>
+    <div class="botoes">
+      <button class="b-forte" id="btDados">Salvar dados</button>
     </div>
   </div>
 </section>
+
+<!-- ============ TEXTO PARA DIVULGAR ============ -->
+<div class="janela" id="janelaTexto" role="dialog" aria-modal="true" aria-label="Texto para divulgação">
+  <div class="veu" data-fecha-texto></div>
+  <div class="folha" style="max-width:560px">
+    <button class="sair-janela" data-fecha-texto aria-label="Fechar">×</button>
+    <div style="padding:34px 30px">
+      <h2 style="font-family:var(--serif);font-weight:400;font-size:21px">Texto para divulgação</h2>
+      <p class="sub" style="color:var(--suave);font-size:12.5px;margin:4px 0 16px">
+        Montado com o que você preencheu. Pode ajustar antes de copiar.</p>
+      <div class="campo">
+        <textarea id="textoDivulga" style="min-height:260px"></textarea>
+      </div>
+      <div class="botoes">
+        <button class="b-forte" id="btCopiar">Copiar</button>
+        <button class="b-leve" data-fecha-texto>Fechar</button>
+      </div>
+    </div>
+  </div>
+</div>
 
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
@@ -133,71 +221,152 @@
 "use strict";
 
 var $ = function(id){ return document.getElementById(id); };
-var sb = null, produtos = [], config = {}, editando = null, fotoNova = null;
+var sb = null, pecas = [], config = {}, editando = null;
+var fotos = [], fotosParaApagar = [], coresOriginais = null;
+
+var PALETAS = [
+  {id:"marrom",    nome:"Marrom",      marca:"#6B4428", fundo:"#FBF8F4", fundo2:"#F0E7DB", tinta:"#2E211A"},
+  {id:"carvao",    nome:"Preto e papel", marca:"#1F1C1A", fundo:"#FAFAF8", fundo2:"#EDEBE6", tinta:"#1F1C1A"},
+  {id:"oliva",     nome:"Oliva",       marca:"#4A5236", fundo:"#F9F8F2", fundo2:"#E8E9DC", tinta:"#2B2E21"},
+  {id:"terracota", nome:"Terracota",   marca:"#9C4A32", fundo:"#FCF6F2", fundo2:"#F3E2D8", tinta:"#3A221A"},
+  {id:"petroleo",  nome:"Petróleo",    marca:"#1F4A52", fundo:"#F6FAFA", fundo2:"#DFEBEC", tinta:"#17292D"},
+  {id:"vinho",     nome:"Vinho",       marca:"#6B2338", fundo:"#FCF6F7", fundo2:"#F0DFE3", tinta:"#331620"}
+];
 
 try{
-  if(window.ZZ && window.ZZ.SUPABASE_URL.indexOf("http") === 0){
+  if(window.ZZ && String(window.ZZ.SUPABASE_URL).indexOf("http") === 0){
     sb = window.supabase.createClient(window.ZZ.SUPABASE_URL, window.ZZ.SUPABASE_ANON_KEY);
   }
 }catch(e){ sb = null; }
 
-/* ---------- utilidades ---------- */
+/* ---------------- utilidades ---------------- */
 function moeda(v){
   var n = Number(v);
   if(!isFinite(n) || n <= 0) return "Sob consulta";
   try{ return n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"}); }
   catch(e){ return "R$ " + n.toFixed(2).replace(".",","); }
 }
-function lerPreco(txt){
-  var s = String(txt||"").replace(/[^\d,.-]/g,"").trim();
+function lerPreco(t){
+  var s = String(t||"").replace(/[^\d,.-]/g,"").trim();
   if(!s) return 0;
   if(s.indexOf(",") > -1) s = s.replace(/\./g,"").replace(",",".");
   var n = parseFloat(s);
   return isFinite(n) && n > 0 ? Math.round(n*100)/100 : 0;
 }
+function linhasDe(t){
+  return String(t||"").split("\n").map(function(s){ return s.replace(/^[-•*]\s*/,"").trim(); })
+         .filter(function(s){ return s.length; });
+}
 function avisar(alvo, texto, tipo){
   var el = $(alvo); if(!el) return;
   if(!texto){ el.innerHTML = ""; return; }
   var d = document.createElement("div");
-  d.className = "aviso aviso-" + (tipo || "i");
+  d.className = "alerta alerta-" + (tipo || "i");
   d.textContent = texto;
   el.innerHTML = ""; el.appendChild(d);
 }
-function limparAviso(ms){ setTimeout(function(){ avisar("aviso",""); }, ms || 3500); }
-
-// extrai "pasta/arquivo.jpg" de uma URL publica do Supabase Storage
+function limpaAviso(ms){ setTimeout(function(){ avisar("aviso",""); }, ms || 3500); }
 function caminhoDaFoto(url){
-  if(!url) return null;
   var marca = "/object/public/fotos/";
-  var i = String(url).indexOf(marca);
+  var i = String(url||"").indexOf(marca);
   return i === -1 ? null : decodeURIComponent(url.slice(i + marca.length));
 }
 
-/* ---------- login ---------- */
+/* ---------------- cores ---------------- */
+function hex2rgb(h){
+  h = String(h||"").trim().replace("#","");
+  if(h.length === 3) h = h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+  if(!/^[0-9a-fA-F]{6}$/.test(h)) return null;
+  return [parseInt(h.slice(0,2),16), parseInt(h.slice(2,4),16), parseInt(h.slice(4,6),16)];
+}
+function mistura(a,b,parte){
+  var x = hex2rgb(a), y = hex2rgb(b);
+  if(!x || !y) return a;
+  return "#" + x.map(function(v,i){
+    var n = Math.round(v + (y[i]-v)*parte);
+    return ("0"+n.toString(16)).slice(-2);
+  }).join("");
+}
+function aplicarCores(c){
+  var r = document.documentElement.style;
+  var marca = c.cor_marca || "#6B4428", fundo = c.cor_fundo || "#FBF8F4";
+  var fundo2 = c.cor_fundo2 || "#F0E7DB", tinta = c.cor_tinta || "#2E211A";
+  r.setProperty("--marca", marca);
+  r.setProperty("--fundo", fundo);
+  r.setProperty("--fundo-2", fundo2);
+  r.setProperty("--tinta", tinta);
+  r.setProperty("--suave", mistura(tinta, fundo, 0.46));
+  r.setProperty("--borda", mistura(tinta, fundo, 0.86));
+}
+function coresDosCampos(){
+  return {
+    cor_marca: $("corMarca").value,
+    cor_fundo: $("corFundo").value,
+    cor_fundo2: $("corFundo2").value,
+    cor_tinta: $("corTinta").value
+  };
+}
+function camposDasCores(c){
+  $("corMarca").value = c.cor_marca || "#6B4428";
+  $("corFundo").value = c.cor_fundo || "#FBF8F4";
+  $("corFundo2").value = c.cor_fundo2 || "#F0E7DB";
+  $("corTinta").value = c.cor_tinta || "#2E211A";
+}
+function montarPaletas(){
+  var alvo = $("paletas"); alvo.innerHTML = "";
+  PALETAS.forEach(function(p){
+    var b = document.createElement("button");
+    b.className = "paleta"; b.type = "button";
+    b.setAttribute("aria-pressed", String(config.tema === p.id));
+    var am = document.createElement("div"); am.className = "amostras";
+    [p.marca, p.fundo2, p.fundo].forEach(function(cor){
+      var i = document.createElement("i"); i.style.background = cor; am.appendChild(i);
+    });
+    var s = document.createElement("span"); s.textContent = p.nome;
+    b.appendChild(am); b.appendChild(s);
+    b.addEventListener("click", function(){
+      config.tema = p.id;
+      camposDasCores({cor_marca:p.marca, cor_fundo:p.fundo, cor_fundo2:p.fundo2, cor_tinta:p.tinta});
+      aplicarCores(coresDosCampos());
+      montarPaletas();
+    });
+    alvo.appendChild(b);
+  });
+}
+
+/* ---------------- entrar ---------------- */
+function erroDeEntrada(e){
+  var m = String((e && e.message) || "").toLowerCase();
+  if(m.indexOf("not confirmed") > -1)
+    return "Esse e-mail ainda não foi confirmado. No Supabase, em Authentication → Users, use Confirm email.";
+  if(m.indexOf("invalid login") > -1)
+    return "E-mail ou senha não conferem.";
+  return "Não consegui entrar: " + ((e && e.message) || "erro desconhecido");
+}
 async function entrar(){
   var email = $("email").value.trim(), senha = $("senha").value;
-  if(!email || !senha){ avisar("avisoLogin","Preencha e-mail e senha.","e"); return; }
-  $("btnEntrar").disabled = true;
+  if(!email || !senha){ avisar("avisoEntrar","Preencha e-mail e senha.","e"); return; }
+  $("btEntrar").disabled = true;
   try{
     var r = await sb.auth.signInWithPassword({ email: email, password: senha });
     if(r.error) throw r.error;
-    avisar("avisoLogin","");
+    avisar("avisoEntrar","");
     await abrirPainel();
   }catch(e){
-    avisar("avisoLogin","E-mail ou senha não conferem.","e");
-  }finally{ $("btnEntrar").disabled = false; }
+    avisar("avisoEntrar", erroDeEntrada(e), "e");
+  }finally{ $("btEntrar").disabled = false; }
 }
 async function sair(){
   await sb.auth.signOut();
-  $("telaPainel").classList.add("oculto");
-  $("telaLogin").classList.remove("oculto");
+  $("telaPainel").classList.add("escondido");
+  $("telaEntrar").classList.remove("escondido");
   $("senha").value = "";
 }
 
-/* ---------- carregar ---------- */
+/* ---------------- carregar ---------------- */
 async function abrirPainel(){
-  $("telaLogin").classList.add("oculto");
-  $("telaPainel").classList.remove("oculto");
+  $("telaEntrar").classList.add("escondido");
+  $("telaPainel").classList.remove("escondido");
   await carregar();
 }
 async function carregar(){
@@ -207,101 +376,107 @@ async function carregar(){
       sb.from("config").select("*").eq("id",1).maybeSingle()
     ]);
     if(r[0].error) throw r[0].error;
-    produtos = r[0].data || [];
-    config   = r[1].data || {};
-    pintarLista();
-    pintarConfig();
+    pecas = r[0].data || [];
+    config = r[1].data || {};
+    coresOriginais = {
+      cor_marca: config.cor_marca, cor_fundo: config.cor_fundo,
+      cor_fundo2: config.cor_fundo2, cor_tinta: config.cor_tinta, tema: config.tema
+    };
+    aplicarCores(config);
+    camposDasCores(config);
+    montarPaletas();
+    pintarDados();
+    pintarRol();
   }catch(e){
     avisar("aviso","Não consegui carregar os dados. Verifique a conexão.","e");
   }
 }
-
-function pintarConfig(){
+function pintarDados(){
   $("cTitulo").value = config.titulo || "";
-  $("cFrase").value  = config.frase || "";
-  $("cZap").value    = config.whatsapp || "";
-  $("cInsta").value  = config.instagram || "";
+  $("cFrase").value = config.frase || "";
+  $("cZap").value = config.whatsapp || "";
+  $("cInsta").value = config.instagram || "";
   $("cCidade").value = config.cidade || "";
+  $("cModelo").value = config.modelo_divulgacao || "";
 }
 
-function pintarLista(){
-  var lista = $("lista");
-  lista.innerHTML = "";
-  $("contador").textContent = String(produtos.length);
-  $("listaVazia").classList.toggle("oculto", produtos.length > 0);
+function fotosDe(p){
+  var f = p.fotos;
+  if(Array.isArray(f) && f.length) return f.filter(Boolean);
+  return p.foto_url ? [p.foto_url] : [];
+}
 
-  produtos.forEach(function(p){
-    var it = document.createElement("div"); it.className = "item";
+function pintarRol(){
+  var rol = $("rol"); rol.innerHTML = "";
+  $("contador").textContent = String(pecas.length);
+  $("listaVazia").classList.toggle("escondido", pecas.length > 0);
+
+  pecas.forEach(function(p){
+    var fs = fotosDe(p);
+    var li = document.createElement("div"); li.className = "linha-peca";
+
     var img = document.createElement("img"); img.className = "mini"; img.alt = "";
-    if(p.foto_url) img.src = p.foto_url;
+    if(fs.length) img.src = fs[0];
 
-    var corpo = document.createElement("div"); corpo.className = "corpo";
+    var quem = document.createElement("div"); quem.className = "quem";
     var b = document.createElement("b"); b.textContent = p.nome || "Sem nome";
-    var sp = document.createElement("span");
-    var rot = p.status === "vendida" ? "Vendida" : (p.status === "encomenda" ? "Sob encomenda" : "Disponível");
-    sp.textContent = moeda(p.preco) + " · " + rot;
-    corpo.appendChild(b); corpo.appendChild(sp);
+    var s = document.createElement("span");
+    var sit = p.status === "vendida" ? "vendida" : (p.status === "encomenda" ? "sob encomenda" : "disponível");
+    s.textContent = moeda(p.preco) + " · " + sit + (fs.length > 1 ? " · " + fs.length + " fotos" : "");
+    quem.appendChild(b); quem.appendChild(s);
 
-    var bts = document.createElement("div"); bts.className = "bts";
+    var bts = document.createElement("div"); bts.className = "botoes";
+    var bt = document.createElement("button"); bt.textContent = "Divulgar";
+    bt.addEventListener("click", function(){ abrirTexto(p); });
     var be = document.createElement("button"); be.textContent = "Editar";
     be.addEventListener("click", function(){ carregarNoForm(p); });
-
-    var bx = document.createElement("button"); bx.className = "btn-x"; bx.textContent = "Excluir";
-    var armado = false, tempo = null;
+    var bx = document.createElement("button"); bx.className = "b-risco"; bx.textContent = "Excluir";
+    var armado = false, t = null;
     bx.addEventListener("click", function(){
-      if(armado){ clearTimeout(tempo); excluir(p); return; }
+      if(armado){ clearTimeout(t); excluir(p); return; }
       armado = true; bx.textContent = "Confirmar?";
-      tempo = setTimeout(function(){ armado = false; bx.textContent = "Excluir"; }, 4000);
+      t = setTimeout(function(){ armado = false; bx.textContent = "Excluir"; }, 4000);
     });
+    bts.appendChild(bt); bts.appendChild(be); bts.appendChild(bx);
 
-    bts.appendChild(be); bts.appendChild(bx);
-    it.appendChild(img); it.appendChild(corpo); it.appendChild(bts);
-    lista.appendChild(it);
+    li.appendChild(img); li.appendChild(quem); li.appendChild(bts);
+    rol.appendChild(li);
   });
 }
 
-/* ---------- formulario ---------- */
-function limparForm(){
-  editando = null; fotoNova = null;
-  $("fNome").value = ""; $("fPreco").value = ""; $("fDesc").value = "";
-  $("fStatus").value = "disponivel";
-  $("previaBox").innerHTML = ""; $("previaBox").classList.add("oculto");
-  $("tituloForm").textContent = "ADICIONAR UMA BOLSA";
-  $("btnSalvar").textContent = "Publicar no site";
-  $("btnCancelar").classList.add("oculto");
-}
-function mostrarPrevia(src){
-  var box = $("previaBox"); box.innerHTML = "";
-  var d = document.createElement("div"); d.className = "previa";
-  var i = document.createElement("img"); i.src = src; i.alt = "";
-  var x = document.createElement("button"); x.type = "button";
-  x.textContent = "×"; x.setAttribute("aria-label","Remover foto");
-  x.addEventListener("click", function(){
-    fotoNova = null;
-    if(editando) editando.foto_url = null;
-    box.innerHTML = ""; box.classList.add("oculto");
+/* ---------------- fotos ---------------- */
+function pintarTiras(){
+  var alvo = $("tiras"); alvo.innerHTML = "";
+  fotos.forEach(function(u, i){
+    var t = document.createElement("div"); t.className = "tira";
+    var im = document.createElement("img"); im.src = u; im.alt = "";
+    t.appendChild(im);
+    if(i === 0){
+      var c = document.createElement("span"); c.className = "capa"; c.textContent = "capa";
+      t.appendChild(c);
+    } else {
+      var mv = document.createElement("button"); mv.className = "mover"; mv.type = "button";
+      mv.textContent = "←"; mv.setAttribute("aria-label", "Mover para antes");
+      mv.addEventListener("click", function(){
+        var tmp = fotos[i-1]; fotos[i-1] = fotos[i]; fotos[i] = tmp;
+        pintarTiras();
+      });
+      t.appendChild(mv);
+    }
+    var x = document.createElement("button"); x.className = "fora"; x.type = "button";
+    x.textContent = "×"; x.setAttribute("aria-label", "Remover foto");
+    x.addEventListener("click", function(){
+      fotosParaApagar.push(u);
+      fotos.splice(i,1);
+      pintarTiras();
+    });
+    t.appendChild(x);
+    alvo.appendChild(t);
   });
-  d.appendChild(i); d.appendChild(x); box.appendChild(d);
-  box.classList.remove("oculto");
-}
-function carregarNoForm(p){
-  editando = Object.assign({}, p);
-  fotoNova = null;
-  $("fNome").value = p.nome || "";
-  $("fDesc").value = p.descricao || "";
-  $("fPreco").value = p.preco ? moeda(p.preco) : "";
-  $("fStatus").value = p.status || "disponivel";
-  if(p.foto_url) mostrarPrevia(p.foto_url);
-  else { $("previaBox").innerHTML = ""; $("previaBox").classList.add("oculto"); }
-  $("tituloForm").textContent = "EDITANDO: " + (p.nome || "bolsa").toUpperCase();
-  $("btnSalvar").textContent = "Salvar alterações";
-  $("btnCancelar").classList.remove("oculto");
-  window.scrollTo({top:0, behavior:"smooth"});
 }
 
-/* ---------- foto ---------- */
 async function encolher(file){
-  var MAX = 1400, bmp = null;
+  var MAX = 1500, bmp = null;
   try{ bmp = await createImageBitmap(file); }
   catch(e){
     bmp = await new Promise(function(res, rej){
@@ -322,110 +497,231 @@ async function encolher(file){
   return blob;
 }
 
-async function receberArquivo(file){
-  if(!file) return;
-  if(!/^image\//.test(file.type)){ avisar("aviso","Esse arquivo não é uma imagem.","e"); return; }
-  avisar("aviso","");
-  $("barraUp").classList.remove("oculto");
-  try{
-    var blob = await encolher(file);
-    var nome = "bolsa-" + Date.now() + "-" + Math.random().toString(36).slice(2,8) + ".jpg";
-    var up = await sb.storage.from("fotos").upload(nome, blob, { contentType:"image/jpeg", cacheControl:"31536000" });
-    if(up.error) throw up.error;
-    var pub = sb.storage.from("fotos").getPublicUrl(nome);
-    fotoNova = pub.data.publicUrl;
-    mostrarPrevia(fotoNova);
-  }catch(e){
-    avisar("aviso","Não consegui enviar essa foto. Tente outra imagem.","e");
-  }finally{
-    $("barraUp").classList.add("oculto");
+async function receber(lista){
+  var arquivos = Array.prototype.slice.call(lista || []).filter(function(f){ return /^image\//.test(f.type); });
+  if(!arquivos.length){ avisar("aviso","Selecione arquivos de imagem.","e"); return; }
+  if(fotos.length + arquivos.length > 8){
+    avisar("aviso","São no máximo 8 fotos por bolsa.","e"); return;
   }
+  avisar("aviso","");
+  $("barra").classList.remove("escondido");
+  var falhas = 0;
+  for(var i = 0; i < arquivos.length; i++){
+    try{
+      var blob = await encolher(arquivos[i]);
+      var nome = "b" + Date.now() + "-" + Math.random().toString(36).slice(2,8) + ".jpg";
+      var up = await sb.storage.from("fotos").upload(nome, blob, {contentType:"image/jpeg", cacheControl:"31536000"});
+      if(up.error) throw up.error;
+      fotos.push(sb.storage.from("fotos").getPublicUrl(nome).data.publicUrl);
+      pintarTiras();
+    }catch(e){ falhas++; }
+  }
+  $("barra").classList.add("escondido");
+  if(falhas) avisar("aviso", falhas + " foto(s) não puderam ser enviadas.", "e");
 }
 
-/* ---------- salvar / excluir ---------- */
+/* ---------------- formulário ---------------- */
+function limparForm(){
+  editando = null; fotos = []; fotosParaApagar = [];
+  ["fNome","fPreco","fCor","fTamanho","fDim","fCarac","fDesc"].forEach(function(id){ $(id).value = ""; });
+  $("fStatus").value = "disponivel";
+  pintarTiras();
+  $("tituloForm").textContent = "Adicionar uma bolsa";
+  $("btSalvar").textContent = "Publicar no site";
+  $("btCancelar").classList.add("escondido");
+}
+function carregarNoForm(p){
+  editando = Object.assign({}, p);
+  fotos = fotosDe(p).slice();
+  fotosParaApagar = [];
+  $("fNome").value = p.nome || "";
+  $("fPreco").value = p.preco ? moeda(p.preco) : "";
+  $("fStatus").value = p.status || "disponivel";
+  $("fCor").value = p.cor || "";
+  $("fTamanho").value = p.tamanho || "";
+  $("fDim").value = p.dimensoes || "";
+  $("fCarac").value = p.caracteristicas || "";
+  $("fDesc").value = p.descricao || "";
+  pintarTiras();
+  $("tituloForm").textContent = "Editando: " + (p.nome || "bolsa");
+  $("btSalvar").textContent = "Salvar alterações";
+  $("btCancelar").classList.remove("escondido");
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
 async function salvar(){
   var nome = $("fNome").value.trim();
   if(!nome){ avisar("aviso","Dê um nome para a bolsa antes de publicar.","e"); $("fNome").focus(); return; }
 
-  var fotoFinal = fotoNova || (editando ? editando.foto_url : null) || null;
   var corpo = {
     nome: nome,
     preco: lerPreco($("fPreco").value),
-    descricao: $("fDesc").value.trim(),
     status: $("fStatus").value,
-    foto_url: fotoFinal
+    cor: $("fCor").value.trim(),
+    tamanho: $("fTamanho").value.trim(),
+    dimensoes: $("fDim").value.trim(),
+    caracteristicas: $("fCarac").value.trim(),
+    descricao: $("fDesc").value.trim(),
+    fotos: fotos,
+    foto_url: fotos.length ? fotos[0] : null
   };
 
-  $("btnSalvar").disabled = true;
+  $("btSalvar").disabled = true;
   try{
-    var antiga = null;
     if(editando && editando.id){
-      // se trocou a foto, a antiga sai do armazenamento depois
-      if(fotoNova && editando.foto_url && fotoNova !== editando.foto_url) antiga = editando.foto_url;
       var u = await sb.from("produtos").update(corpo).eq("id", editando.id);
       if(u.error) throw u.error;
     } else {
       var i = await sb.from("produtos").insert(corpo);
       if(i.error) throw i.error;
     }
-    if(antiga){
-      var cam = caminhoDaFoto(antiga);
-      if(cam) await sb.storage.from("fotos").remove([cam]);
-    }
+    // as fotos tiradas durante a edição saem do armazenamento
+    var caminhos = fotosParaApagar.map(caminhoDaFoto).filter(Boolean);
+    if(caminhos.length) await sb.storage.from("fotos").remove(caminhos);
     limparForm();
     await carregar();
-    avisar("aviso","Pronto! Já está no site.","ok");
-    limparAviso();
+    avisar("aviso","Pronto! Já está no site.","ok"); limpaAviso();
   }catch(e){
-    avisar("aviso","Não consegui salvar agora. Tente de novo em instantes.","e");
-  }finally{ $("btnSalvar").disabled = false; }
+    avisar("aviso","Não consegui salvar: " + (e.message || "tente de novo em instantes"), "e");
+  }finally{ $("btSalvar").disabled = false; }
 }
 
 async function excluir(p){
   try{
     var d = await sb.from("produtos").delete().eq("id", p.id);
     if(d.error) throw d.error;
-    var cam = caminhoDaFoto(p.foto_url);
-    if(cam) await sb.storage.from("fotos").remove([cam]);
+    var caminhos = fotosDe(p).map(caminhoDaFoto).filter(Boolean);
+    if(caminhos.length) await sb.storage.from("fotos").remove(caminhos);
     if(editando && editando.id === p.id) limparForm();
     await carregar();
-    avisar("aviso","Bolsa removida do site.","ok");
-    limparAviso(3000);
-  }catch(e){
-    avisar("aviso","Não consegui excluir agora.","e");
-  }
+    avisar("aviso","Bolsa removida do site.","ok"); limpaAviso(3000);
+  }catch(e){ avisar("aviso","Não consegui excluir agora.","e"); }
 }
 
-async function salvarConfig(){
+/* ---------------- salvar configurações ---------------- */
+async function salvarCores(){
+  var corpo = Object.assign({tema: config.tema || "personalizado"}, coresDosCampos());
+  $("btCores").disabled = true;
+  try{
+    var r = await sb.from("config").update(corpo).eq("id",1);
+    if(r.error) throw r.error;
+    config = Object.assign({}, config, corpo);
+    coresOriginais = Object.assign({}, corpo);
+    avisar("aviso","Cores salvas. O site já está com elas.","ok"); limpaAviso();
+  }catch(e){ avisar("aviso","Não consegui salvar as cores.","e"); }
+  finally{ $("btCores").disabled = false; }
+}
+async function salvarDados(){
   var corpo = {
     titulo: $("cTitulo").value.trim(),
     frase: $("cFrase").value.trim(),
     whatsapp: $("cZap").value.trim(),
     instagram: $("cInsta").value.trim().replace(/^@/,""),
-    cidade: $("cCidade").value.trim()
+    cidade: $("cCidade").value.trim(),
+    modelo_divulgacao: $("cModelo").value
   };
-  $("btnConfig").disabled = true;
+  $("btDados").disabled = true;
   try{
-    var r = await sb.from("config").update(corpo).eq("id", 1);
+    var r = await sb.from("config").update(corpo).eq("id",1);
     if(r.error) throw r.error;
     config = Object.assign({}, config, corpo);
-    avisar("aviso","Dados da loja atualizados.","ok");
-    limparAviso();
-  }catch(e){
-    avisar("aviso","Não consegui salvar os dados agora.","e");
-  }finally{ $("btnConfig").disabled = false; }
+    avisar("aviso","Dados atualizados.","ok"); limpaAviso();
+  }catch(e){ avisar("aviso","Não consegui salvar os dados.","e"); }
+  finally{ $("btDados").disabled = false; }
 }
 
-/* ---------- ligacoes ---------- */
-$("btnEntrar").addEventListener("click", entrar);
+/* ---------------- texto de divulgação ---------------- */
+function montarTexto(p){
+  var cars = linhasDe(p.caracteristicas);
+  var campos = {
+    nome: p.nome || "",
+    preco: moeda(p.preco),
+    descricao: p.descricao || "",
+    cor: p.cor || "",
+    tamanho: p.tamanho || "",
+    medidas: p.dimensoes || "",
+    caracteristicas: cars.map(function(s){ return "• " + s; }).join("\n"),
+    whatsapp: config.whatsapp || "",
+    instagram: config.instagram ? "@" + String(config.instagram).replace(/^@/,"") : ""
+  };
+
+  var modelo = (config.modelo_divulgacao || "").trim();
+  if(modelo){
+    return modelo.replace(/\{(\w+)\}/g, function(todo, chave){
+      return Object.prototype.hasOwnProperty.call(campos, chave) ? campos[chave] : todo;
+    }).replace(/\n{3,}/g, "\n\n").trim();
+  }
+
+  // modelo pronto
+  var L = [];
+  L.push(campos.nome);
+  L.push("Peça única, feita à mão.");
+  if(campos.descricao){ L.push(""); L.push(campos.descricao); }
+
+  var ficha = [];
+  if(campos.cor) ficha.push("Cor: " + campos.cor);
+  if(campos.tamanho) ficha.push("Tamanho: " + campos.tamanho);
+  if(campos.medidas) ficha.push("Medidas: " + campos.medidas);
+  if(ficha.length){ L.push(""); L.push(ficha.join("\n")); }
+
+  if(campos.caracteristicas){ L.push(""); L.push(campos.caracteristicas); }
+
+  L.push(""); L.push(campos.preco);
+
+  if(campos.whatsapp){ L.push(""); L.push("Para encomendar, chame no WhatsApp " + campos.whatsapp + "."); }
+  else if(campos.instagram){ L.push(""); L.push("Chame no direct do " + campos.instagram + "."); }
+
+  return L.join("\n").replace(/\n{3,}/g, "\n\n").trim();
+}
+function abrirTexto(p){
+  $("textoDivulga").value = montarTexto(p);
+  $("btCopiar").textContent = "Copiar";
+  $("janelaTexto").setAttribute("open","");
+}
+function fecharTexto(){ $("janelaTexto").removeAttribute("open"); }
+
+async function copiarTexto(){
+  var ta = $("textoDivulga");
+  try{
+    await navigator.clipboard.writeText(ta.value);
+    $("btCopiar").textContent = "Copiado";
+  }catch(e){
+    ta.focus(); ta.select();
+    $("btCopiar").textContent = "Use Ctrl+C";
+  }
+  setTimeout(function(){ $("btCopiar").textContent = "Copiar"; }, 2500);
+}
+
+/* ---------------- ligações ---------------- */
+$("btEntrar").addEventListener("click", entrar);
 $("senha").addEventListener("keydown", function(e){ if(e.key === "Enter") entrar(); });
-$("btnSair").addEventListener("click", sair);
-$("btnSalvar").addEventListener("click", salvar);
-$("btnCancelar").addEventListener("click", limparForm);
-$("btnConfig").addEventListener("click", salvarConfig);
+$("btSair").addEventListener("click", sair);
+$("btSalvar").addEventListener("click", salvar);
+$("btCancelar").addEventListener("click", limparForm);
+$("btDados").addEventListener("click", salvarDados);
+$("btCores").addEventListener("click", salvarCores);
+$("btDesfazerCores").addEventListener("click", function(){
+  if(!coresOriginais) return;
+  config.tema = coresOriginais.tema;
+  camposDasCores(coresOriginais);
+  aplicarCores(coresOriginais);
+  montarPaletas();
+});
+["corMarca","corFundo","corFundo2","corTinta"].forEach(function(id){
+  $(id).addEventListener("input", function(){
+    config.tema = "personalizado";
+    aplicarCores(coresDosCampos());
+    montarPaletas();
+  });
+});
+$("btCopiar").addEventListener("click", copiarTexto);
+document.querySelectorAll("[data-fecha-texto]").forEach(function(e){
+  e.addEventListener("click", fecharTexto);
+});
+document.addEventListener("keydown", function(e){ if(e.key === "Escape") fecharTexto(); });
 
 $("zona").addEventListener("click", function(){ $("arquivo").click(); });
-$("arquivo").addEventListener("change", function(e){ receberArquivo(e.target.files[0]); e.target.value = ""; });
+$("arquivo").addEventListener("change", function(e){ receber(e.target.files); e.target.value = ""; });
 ["dragenter","dragover"].forEach(function(ev){
   $("zona").addEventListener(ev, function(e){ e.preventDefault(); $("zona").classList.add("sobre"); });
 });
@@ -433,14 +729,14 @@ $("arquivo").addEventListener("change", function(e){ receberArquivo(e.target.fil
   $("zona").addEventListener(ev, function(e){ e.preventDefault(); $("zona").classList.remove("sobre"); });
 });
 $("zona").addEventListener("drop", function(e){
-  if(e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) receberArquivo(e.dataTransfer.files[0]);
+  if(e.dataTransfer && e.dataTransfer.files) receber(e.dataTransfer.files);
 });
 
-/* ---------- inicio ---------- */
+/* ---------------- início ---------------- */
 (async function(){
   if(!sb){
-    avisar("avisoLogin","O painel ainda não foi conectado ao banco de dados (veja o arquivo config.js).","e");
-    $("btnEntrar").disabled = true;
+    avisar("avisoEntrar","O painel ainda não foi conectado ao banco de dados (veja o arquivo config.js).","e");
+    $("btEntrar").disabled = true;
     return;
   }
   var s = await sb.auth.getSession();
