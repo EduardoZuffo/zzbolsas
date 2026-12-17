@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel — ZZ Bolsas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<header class="topo">
+  <div class="marca">
+    <svg class="mono" viewBox="31.576 0 93.567 62.151" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g transform="translate(-29.3112895,-141.792131)" fill="currentColor"><path d="m 71.852563,141.79213 -3.839042,11.64942 0.629935,0.0827 c 6.644059,-13.52967 18.126852,-10.47817 30.576946,-10.60659 1.955588,-0.0829 0.298173,1.57458 0.298173,1.57458 l -16.083257,20.40132 c 2.514527,-0.12863 4.936169,0.0307 7.277077,0.41858 l 18.103285,-23.1898 z m 11.565185,25.57725 c -0.67101,-0.002 -1.336777,0.0301 -1.999361,0.0822 l -20.531046,26.04337 h 44.902679 l 5.26325,-13.38782 -0.57568,-0.0651 c -5.4375,11.57809 -16.500278,12.08295 -16.500278,12.08295 l -22.748484,0.047 c -1.458407,0.10772 -0.397908,-1.39216 -0.397908,-1.39216 l 17.876945,-22.90041 c -1.78277,-0.32296 -3.549832,-0.50561 -5.290117,-0.51005 z"/><path d="m 109.44406,152.24007 -3.83904,11.64942 0.62994,0.0827 c 6.64406,-13.52969 18.12634,-10.47819 30.57643,-10.60661 1.95559,-0.0829 0.29869,1.57458 0.29869,1.57458 l -18.30328,23.21771 c 0.78082,0.43378 1.55905,0.8552 2.33526,1.25884 1.04184,0.54176 2.08244,1.043 3.12436,1.51515 l 22.14076,-28.36158 z m 7.52771,28.24531 -18.492924,23.45748 h 44.902684 l 5.26324,-13.38781 -0.57567,-0.0651 c -5.4375,11.57813 -16.50029,12.0835 -16.50029,12.0835 l -22.74848,0.0465 c -1.45841,0.10772 -0.39791,-1.39216 -0.39791,-1.39216 l 13.92267,-17.83406 c -1.10947,-0.52535 -2.21448,-1.08796 -3.30833,-1.7167 -0.67271,-0.38666 -1.37849,-0.79479 -2.06499,-1.19165 z"/><path d="m 64.586831,176.667 c 4.100248,-5.83896 8.797257,-8.22632 13.817691,-9.30581 12.931008,-2.78041 28.007638,6.59202 40.559298,13.80659 11.31505,6.50378 23.63933,7.7458 33.38705,-1.85562 0,0 1.48544,-1.50847 2.10352,-2.69009 -12.75389,11.10607 -23.00551,8.62828 -33.38509,3.23083 -12.57628,-6.53975 -25.631243,-17.63842 -43.261722,-13.78157 -9.785248,2.14062 -13.434336,9.18844 -13.220747,10.59567 z"/></g></svg>
+    <p class="assinatura">PAINEL DA LOJA</p>
+  </div>
+</header>
+<div class="regua"></div>
+
+<!-- ============ LOGIN ============ -->
+<section class="login" id="telaLogin">
+  <div class="bloco">
+    <h2>ENTRAR</h2>
+    <div id="avisoLogin"></div>
+    <div class="campo">
+      <label for="email">E-mail</label>
+      <input type="email" id="email" autocomplete="username" placeholder="seu@email.com">
+    </div>
+    <div class="campo">
+      <label for="senha">Senha</label>
+      <input type="password" id="senha" autocomplete="current-password" placeholder="••••••••">
+    </div>
+    <div class="acoes">
+      <button class="btn-s" id="btnEntrar">Entrar</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAINEL ============ -->
+<section class="painel oculto" id="telaPainel">
+  <div class="barra-topo">
+    <h1>Minha loja</h1>
+    <button class="sair" id="btnSair">Sair</button>
+  </div>
+  <p class="dica">Tudo o que você publicar aqui aparece no site na hora.
+    <a href="index.html" target="_blank" rel="noopener" style="color:var(--marrom)">Ver o site</a>
+  </p>
+  <div id="aviso"></div>
+
+  <div class="bloco">
+    <h2 id="tituloForm">ADICIONAR UMA BOLSA</h2>
+    <div class="campo">
+      <label>Foto da bolsa</label>
+      <div class="dropzona" id="zona">
+        <strong>Escolher foto</strong>
+        <small>toque aqui, ou arraste a imagem para cá</small>
+      </div>
+      <input type="file" id="arquivo" accept="image/*" class="oculto">
+      <div id="previaBox" class="oculto" style="margin-top:12px"></div>
+      <div id="barraUp" class="progresso oculto"><i></i></div>
+    </div>
+    <div class="campo">
+      <label for="fNome">Nome da bolsa</label>
+      <input type="text" id="fNome" maxlength="80" placeholder="Bolsa Marrom Trançada">
+    </div>
+    <div class="dupla">
+      <div class="campo">
+        <label for="fPreco">Preço</label>
+        <input type="text" id="fPreco" inputmode="decimal" placeholder="R$ 250,00">
+      </div>
+      <div class="campo">
+        <label for="fStatus">Situação</label>
+        <select id="fStatus">
+          <option value="disponivel">Disponível</option>
+          <option value="vendida">Vendida</option>
+          <option value="encomenda">Sob encomenda</option>
+        </select>
+      </div>
+    </div>
+    <div class="campo">
+      <label for="fDesc">Descrição <span style="opacity:.7">(opcional)</span></label>
+      <textarea id="fDesc" maxlength="600" placeholder="Tamanho, cor, tipo de fio, alça, forro…"></textarea>
+    </div>
+    <div class="acoes">
+      <button class="btn-s" id="btnSalvar">Publicar no site</button>
+      <button class="btn-v oculto" id="btnCancelar">Cancelar</button>
+    </div>
+  </div>
+
+  <div class="bloco">
+    <h2>MINHAS BOLSAS (<span id="contador">0</span>)</h2>
+    <div class="lista" id="lista"></div>
+    <p class="dica oculto" id="listaVazia" style="margin:0">Nenhuma bolsa cadastrada ainda.</p>
+  </div>
+
+  <div class="bloco">
+    <h2>DADOS DA LOJA</h2>
+    <div class="campo">
+      <label for="cTitulo">Frase principal</label>
+      <input type="text" id="cTitulo" maxlength="70">
+    </div>
+    <div class="campo">
+      <label for="cFrase">Frase de apoio</label>
+      <input type="text" id="cFrase" maxlength="160">
+    </div>
+    <div class="dupla">
+      <div class="campo">
+        <label for="cZap">WhatsApp (com DDD)</label>
+        <input type="text" id="cZap" inputmode="tel" placeholder="46 99999-9999">
+      </div>
+      <div class="campo">
+        <label for="cInsta">Instagram (sem @)</label>
+        <input type="text" id="cInsta" placeholder="zzbolsas">
+      </div>
+    </div>
+    <div class="campo">
+      <label for="cCidade">Cidade (aparece no rodapé)</label>
+      <input type="text" id="cCidade" maxlength="60" placeholder="Coronel Vivida, PR">
+    </div>
+    <div class="acoes">
+      <button class="btn-s" id="btnConfig">Salvar dados</button>
+    </div>
+  </div>
+</section>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+<script>
+(function(){
+"use strict";
+
+var $ = function(id){ return document.getElementById(id); };
+var sb = null, produtos = [], config = {}, editando = null, fotoNova = null;
+
+try{
+  if(window.ZZ && window.ZZ.SUPABASE_URL.indexOf("http") === 0){
+    sb = window.supabase.createClient(window.ZZ.SUPABASE_URL, window.ZZ.SUPABASE_ANON_KEY);
+  }
+}catch(e){ sb = null; }
+
+/* ---------- utilidades ---------- */
+function moeda(v){
+  var n = Number(v);
+  if(!isFinite(n) || n <= 0) return "Sob consulta";
+  try{ return n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"}); }
+  catch(e){ return "R$ " + n.toFixed(2).replace(".",","); }
+}
+function lerPreco(txt){
+  var s = String(txt||"").replace(/[^\d,.-]/g,"").trim();
+  if(!s) return 0;
+  if(s.indexOf(",") > -1) s = s.replace(/\./g,"").replace(",",".");
+  var n = parseFloat(s);
+  return isFinite(n) && n > 0 ? Math.round(n*100)/100 : 0;
+}
+function avisar(alvo, texto, tipo){
+  var el = $(alvo); if(!el) return;
+  if(!texto){ el.innerHTML = ""; return; }
+  var d = document.createElement("div");
+  d.className = "aviso aviso-" + (tipo || "i");
+  d.textContent = texto;
+  el.innerHTML = ""; el.appendChild(d);
+}
+function limparAviso(ms){ setTimeout(function(){ avisar("aviso",""); }, ms || 3500); }
+
+// extrai "pasta/arquivo.jpg" de uma URL publica do Supabase Storage
+function caminhoDaFoto(url){
+  if(!url) return null;
+  var marca = "/object/public/fotos/";
+  var i = String(url).indexOf(marca);
+  return i === -1 ? null : decodeURIComponent(url.slice(i + marca.length));
+}
+
+/* ---------- login ---------- */
+async function entrar(){
+  var email = $("email").value.trim(), senha = $("senha").value;
+  if(!email || !senha){ avisar("avisoLogin","Preencha e-mail e senha.","e"); return; }
+  $("btnEntrar").disabled = true;
+  try{
+    var r = await sb.auth.signInWithPassword({ email: email, password: senha });
+    if(r.error) throw r.error;
+    avisar("avisoLogin","");
+    await abrirPainel();
+  }catch(e){
+    avisar("avisoLogin","E-mail ou senha não conferem.","e");
+  }finally{ $("btnEntrar").disabled = false; }
+}
+async function sair(){
+  await sb.auth.signOut();
+  $("telaPainel").classList.add("oculto");
+  $("telaLogin").classList.remove("oculto");
+  $("senha").value = "";
+}
+
+/* ---------- carregar ---------- */
+async function abrirPainel(){
+  $("telaLogin").classList.add("oculto");
+  $("telaPainel").classList.remove("oculto");
+  await carregar();
+}
+async function carregar(){
+  try{
+    var r = await Promise.all([
+      sb.from("produtos").select("*").order("criado_em",{ascending:false}),
+      sb.from("config").select("*").eq("id",1).maybeSingle()
+    ]);
+    if(r[0].error) throw r[0].error;
+    produtos = r[0].data || [];
+    config   = r[1].data || {};
+    pintarLista();
+    pintarConfig();
+  }catch(e){
+    avisar("aviso","Não consegui carregar os dados. Verifique a conexão.","e");
+  }
+}
+
+function pintarConfig(){
+  $("cTitulo").value = config.titulo || "";
+  $("cFrase").value  = config.frase || "";
+  $("cZap").value    = config.whatsapp || "";
+  $("cInsta").value  = config.instagram || "";
+  $("cCidade").value = config.cidade || "";
+}
+
+function pintarLista(){
+  var lista = $("lista");
+  lista.innerHTML = "";
+  $("contador").textContent = String(produtos.length);
+  $("listaVazia").classList.toggle("oculto", produtos.length > 0);
+
+  produtos.forEach(function(p){
+    var it = document.createElement("div"); it.className = "item";
+    var img = document.createElement("img"); img.className = "mini"; img.alt = "";
+    if(p.foto_url) img.src = p.foto_url;
+
+    var corpo = document.createElement("div"); corpo.className = "corpo";
+    var b = document.createElement("b"); b.textContent = p.nome || "Sem nome";
+    var sp = document.createElement("span");
+    var rot = p.status === "vendida" ? "Vendida" : (p.status === "encomenda" ? "Sob encomenda" : "Disponível");
+    sp.textContent = moeda(p.preco) + " · " + rot;
+    corpo.appendChild(b); corpo.appendChild(sp);
+
+    var bts = document.createElement("div"); bts.className = "bts";
+    var be = document.createElement("button"); be.textContent = "Editar";
+    be.addEventListener("click", function(){ carregarNoForm(p); });
+
+    var bx = document.createElement("button"); bx.className = "btn-x"; bx.textContent = "Excluir";
+    var armado = false, tempo = null;
+    bx.addEventListener("click", function(){
+      if(armado){ clearTimeout(tempo); excluir(p); return; }
+      armado = true; bx.textContent = "Confirmar?";
+      tempo = setTimeout(function(){ armado = false; bx.textContent = "Excluir"; }, 4000);
+    });
+
+    bts.appendChild(be); bts.appendChild(bx);
+    it.appendChild(img); it.appendChild(corpo); it.appendChild(bts);
+    lista.appendChild(it);
+  });
+}
+
+/* ---------- formulario ---------- */
+function limparForm(){
+  editando = null; fotoNova = null;
+  $("fNome").value = ""; $("fPreco").value = ""; $("fDesc").value = "";
+  $("fStatus").value = "disponivel";
+  $("previaBox").innerHTML = ""; $("previaBox").classList.add("oculto");
+  $("tituloForm").textContent = "ADICIONAR UMA BOLSA";
+  $("btnSalvar").textContent = "Publicar no site";
+  $("btnCancelar").classList.add("oculto");
+}
+function mostrarPrevia(src){
+  var box = $("previaBox"); box.innerHTML = "";
+  var d = document.createElement("div"); d.className = "previa";
+  var i = document.createElement("img"); i.src = src; i.alt = "";
+  var x = document.createElement("button"); x.type = "button";
+  x.textContent = "×"; x.setAttribute("aria-label","Remover foto");
+  x.addEventListener("click", function(){
+    fotoNova = null;
+    if(editando) editando.foto_url = null;
+    box.innerHTML = ""; box.classList.add("oculto");
+  });
+  d.appendChild(i); d.appendChild(x); box.appendChild(d);
+  box.classList.remove("oculto");
+}
+function carregarNoForm(p){
+  editando = Object.assign({}, p);
+  fotoNova = null;
+  $("fNome").value = p.nome || "";
+  $("fDesc").value = p.descricao || "";
+  $("fPreco").value = p.preco ? moeda(p.preco) : "";
+  $("fStatus").value = p.status || "disponivel";
+  if(p.foto_url) mostrarPrevia(p.foto_url);
+  else { $("previaBox").innerHTML = ""; $("previaBox").classList.add("oculto"); }
+  $("tituloForm").textContent = "EDITANDO: " + (p.nome || "bolsa").toUpperCase();
+  $("btnSalvar").textContent = "Salvar alterações";
+  $("btnCancelar").classList.remove("oculto");
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+/* ---------- foto ---------- */
+async function encolher(file){
+  var MAX = 1400, bmp = null;
+  try{ bmp = await createImageBitmap(file); }
+  catch(e){
+    bmp = await new Promise(function(res, rej){
+      var u = URL.createObjectURL(file), im = new Image();
+      im.onload = function(){ URL.revokeObjectURL(u); res(im); };
+      im.onerror = function(){ URL.revokeObjectURL(u); rej(new Error("imagem")); };
+      im.src = u;
+    });
+  }
+  var w = bmp.width || bmp.naturalWidth, h = bmp.height || bmp.naturalHeight;
+  if(!w || !h) throw new Error("imagem");
+  if(Math.max(w,h) > MAX){ var r = MAX/Math.max(w,h); w = Math.round(w*r); h = Math.round(h*r); }
+  var cv = document.createElement("canvas"); cv.width = w; cv.height = h;
+  cv.getContext("2d").drawImage(bmp, 0, 0, w, h);
+  if(bmp.close) bmp.close();
+  var blob = await new Promise(function(res){ cv.toBlob(res, "image/jpeg", 0.86); });
+  if(!blob) throw new Error("conversao");
+  return blob;
+}
+
+async function receberArquivo(file){
+  if(!file) return;
+  if(!/^image\//.test(file.type)){ avisar("aviso","Esse arquivo não é uma imagem.","e"); return; }
+  avisar("aviso","");
+  $("barraUp").classList.remove("oculto");
+  try{
+    var blob = await encolher(file);
+    var nome = "bolsa-" + Date.now() + "-" + Math.random().toString(36).slice(2,8) + ".jpg";
+    var up = await sb.storage.from("fotos").upload(nome, blob, { contentType:"image/jpeg", cacheControl:"31536000" });
+    if(up.error) throw up.error;
+    var pub = sb.storage.from("fotos").getPublicUrl(nome);
+    fotoNova = pub.data.publicUrl;
+    mostrarPrevia(fotoNova);
+  }catch(e){
+    avisar("aviso","Não consegui enviar essa foto. Tente outra imagem.","e");
+  }finally{
+    $("barraUp").classList.add("oculto");
+  }
+}
+
+/* ---------- salvar / excluir ---------- */
+async function salvar(){
+  var nome = $("fNome").value.trim();
+  if(!nome){ avisar("aviso","Dê um nome para a bolsa antes de publicar.","e"); $("fNome").focus(); return; }
+
+  var fotoFinal = fotoNova || (editando ? editando.foto_url : null) || null;
+  var corpo = {
+    nome: nome,
+    preco: lerPreco($("fPreco").value),
+    descricao: $("fDesc").value.trim(),
+    status: $("fStatus").value,
+    foto_url: fotoFinal
+  };
+
+  $("btnSalvar").disabled = true;
+  try{
+    var antiga = null;
+    if(editando && editando.id){
+      // se trocou a foto, a antiga sai do armazenamento depois
+      if(fotoNova && editando.foto_url && fotoNova !== editando.foto_url) antiga = editando.foto_url;
+      var u = await sb.from("produtos").update(corpo).eq("id", editando.id);
+      if(u.error) throw u.error;
+    } else {
+      var i = await sb.from("produtos").insert(corpo);
+      if(i.error) throw i.error;
+    }
+    if(antiga){
+      var cam = caminhoDaFoto(antiga);
+      if(cam) await sb.storage.from("fotos").remove([cam]);
+    }
+    limparForm();
+    await carregar();
+    avisar("aviso","Pronto! Já está no site.","ok");
+    limparAviso();
+  }catch(e){
+    avisar("aviso","Não consegui salvar agora. Tente de novo em instantes.","e");
+  }finally{ $("btnSalvar").disabled = false; }
+}
+
+async function excluir(p){
+  try{
+    var d = await sb.from("produtos").delete().eq("id", p.id);
+    if(d.error) throw d.error;
+    var cam = caminhoDaFoto(p.foto_url);
+    if(cam) await sb.storage.from("fotos").remove([cam]);
+    if(editando && editando.id === p.id) limparForm();
+    await carregar();
+    avisar("aviso","Bolsa removida do site.","ok");
+    limparAviso(3000);
+  }catch(e){
+    avisar("aviso","Não consegui excluir agora.","e");
+  }
+}
+
+async function salvarConfig(){
+  var corpo = {
+    titulo: $("cTitulo").value.trim(),
+    frase: $("cFrase").value.trim(),
+    whatsapp: $("cZap").value.trim(),
+    instagram: $("cInsta").value.trim().replace(/^@/,""),
+    cidade: $("cCidade").value.trim()
+  };
+  $("btnConfig").disabled = true;
+  try{
+    var r = await sb.from("config").update(corpo).eq("id", 1);
+    if(r.error) throw r.error;
+    config = Object.assign({}, config, corpo);
+    avisar("aviso","Dados da loja atualizados.","ok");
+    limparAviso();
+  }catch(e){
+    avisar("aviso","Não consegui salvar os dados agora.","e");
+  }finally{ $("btnConfig").disabled = false; }
+}
+
+/* ---------- ligacoes ---------- */
+$("btnEntrar").addEventListener("click", entrar);
+$("senha").addEventListener("keydown", function(e){ if(e.key === "Enter") entrar(); });
+$("btnSair").addEventListener("click", sair);
+$("btnSalvar").addEventListener("click", salvar);
+$("btnCancelar").addEventListener("click", limparForm);
+$("btnConfig").addEventListener("click", salvarConfig);
+
+$("zona").addEventListener("click", function(){ $("arquivo").click(); });
+$("arquivo").addEventListener("change", function(e){ receberArquivo(e.target.files[0]); e.target.value = ""; });
+["dragenter","dragover"].forEach(function(ev){
+  $("zona").addEventListener(ev, function(e){ e.preventDefault(); $("zona").classList.add("sobre"); });
+});
+["dragleave","drop"].forEach(function(ev){
+  $("zona").addEventListener(ev, function(e){ e.preventDefault(); $("zona").classList.remove("sobre"); });
+});
+$("zona").addEventListener("drop", function(e){
+  if(e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) receberArquivo(e.dataTransfer.files[0]);
+});
+
+/* ---------- inicio ---------- */
+(async function(){
+  if(!sb){
+    avisar("avisoLogin","O painel ainda não foi conectado ao banco de dados (veja o arquivo config.js).","e");
+    $("btnEntrar").disabled = true;
+    return;
+  }
+  var s = await sb.auth.getSession();
+  if(s.data && s.data.session) await abrirPainel();
+})();
+})();
+</script>
+</body>
+</html>
